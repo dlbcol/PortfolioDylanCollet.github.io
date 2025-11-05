@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dylan's Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+    <style>
+        #tsparticles {
+            position: absolute;
+            width: 100%;
+            height: 100vh;
+            z-index: 1;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+        
+        .content-above-particles {
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-light {
+            background-color: #ffffff;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-dark {
+            background-color: #f3f4f6;
+            position: relative;
+            z-index: 2;
+        }
+    </style>
+    <script>
+        window.onload = function() {
+            tsParticles.load("tsparticles", {
+                background: {
+                    color: {
+                        value: "#0B1026"
+                    }
+                },
+                fpsLimit: 60,
+                interactivity: {
+                    events: {
+                        onHover: {
+                            enable: true,
+                            mode: "repulse"
+                        },
+                        resize: true
+                    },
+                    modes: {
+                        repulse: {
+                            distance: 150,
+                            duration: 0.4
+                        }
+                    }
+                },
+                particles: {
+                    color: {
+                        value: ["#ffffff", "#8B5CF6", "#6366F1", "#9333EA"]
+                    },
+                    links: {
+                        color: "#ffffff",
+                        distance: 150,
+                        enable: true,
+                        opacity: 0.3,
+                        width: 1
+                    },
+                    move: {
+                        direction: "none",
+                        enable: true,
+                        outModes: {
+                            default: "bounce"
+                        },
+                        random: true,
+                        speed: 2,
+                        straight: false
+                    },
+                    number: {
+                        density: {
+                            enable: true,
+                            area: 800
+                        },
+                        value: 100
+                    },
+                    opacity: {
+                        value: 0.7
+                    },
+                    shape: {
+                        type: "circle"
+                    },
+                    size: {
+                        value: { min: 1, max: 3 }
+                    },
+                    twinkle: {
+                        enable: true,
+                        frequency: 0.05,
+                        opacity: 1
+                    }
+                },
+                detectRetina: true
+            });
+        }
+    </script>
+</head>
+<body class="min-h-screen bg-gray-100">
+    <!-- navbar -->
+    <nav class="sticky top-0 z-50 bg-purple-400 text-white shadow-md">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="text-xl font-bold">Dylan Collet</div>
+                </div>
+
+                <!-- navbar links -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="hover:text-purple-200 transition-colors hidden md:inline">Home</a>
+                    <a href="#about" class="hover:text-purple-200 transition-colors">Over mij</a>
+                    <a href="#skills" class="hover:text-purple-200 transition-colors">Skills</a>
+                    <a href="#projects" class="hover:text-purple-200 transition-colors">Projecten</a>
+                    <a href="#contact" class="hover:text-purple-200 transition-colors">Contact</a>
+                </div>
+
+                <!-- mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" aria-expanded="false" aria-controls="mobile-menu" class="p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-white">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-purple-400">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium hover:text-purple-200">Home</a>
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium hover:text-purple-200">Over mij</a>
+                <a href="#skills" class="block px-3 py-2 rounded-md text-base font-medium hover:text-purple-200">Skills</a>
+                <a href="#projects" class="block px-3 py-2 rounded-md text-base font-medium hover:text-purple-200">Projecten</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium hover:text-purple-200">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- hero section -->
+    <header id="home" class="relative overflow-hidden min-h-[70vh] flex items-center bg-[#0B1026]">
+        <div id="tsparticles"></div>
+        <div class="container mx-auto px-6 py-24 content-above-particles">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-6xl font-bold mb-6 leading-tight text-white backdrop-blur-sm">
+                    Welkom op mijn Portfolio
+                </h1>
+                <p class="text-2xl mb-12 text-purple-200 backdrop-blur-sm">
+                    Software Developer | Student
+                </p>
+                <a href="#contact" 
+                   class="inline-block bg-purple-600 text-white px-8 py-4 rounded-lg font-semibold 
+                          hover:bg-purple-700 transition-all transform hover:scale-105 
+                          shadow-lg shadow-purple-500/30 backdrop-blur-sm">
+                    Neem contact op
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- about me section -->
+    <section id="about" class="py-20 section-light">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-8 text-center text-purple-600">Over Mij</h2>
+            <div class="max-w-3xl mx-auto text-gray-600">
+                <p class="mb-4">
+                    Hoi, ik ben Dylan, een student software development met een passie voor games, de werking daarvan en 
+                    de grafische kant ervan. Dit hier is mijn portfolio. Hier zet ik dingen op, waar ik nu aan werk, aan heb gewerkt
+                    of nog aan wil gaan werken!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- skills section -->
+    <section id="skills" class="py-20 section-dark">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-2 text-center text-purple-600">Mijn Skills</h2>
+            <p class="text-center text-sm text-gray-600 mb-6">Hover met je muis (desktop) of tik op een balk (mobiel) om meer informatie over die skill te zien.</p>
+            <div class="max-w-3xl mx-auto space-y-6">
+
+                <!-- C# -->
+                <div class="relative group">
+                    <div class="flex justify-between mb-2">
+                        <span class="font-medium text-gray-800">C#</span>
+                        <span class="text-sm text-gray-600">70%</span>
+                    </div>
+                    <div id="csharp-bar" class="w-full bg-gray-200 rounded-full h-4" role="progressbar" aria-describedby="tooltip-csharp" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                        <div class="bg-purple-600 h-4 rounded-full transition-all duration-1000 ease-out" style="width:0%" data-percent="70"></div>
+                    </div>
+                    <div id="tooltip-csharp" role="tooltip" class="absolute -top-10 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white text-sm px-3 py-1 rounded opacity-0 pointer-events-none transition-opacity duration-150 group-hover:opacity-100 w-64 text-center">
+                        Ervaring met C# komt vanuit mijn schoolprojecten en opdrachten.
+                        Dit is de programmeertaal die ik het meest gebruik.
+                        Momenteel ben ik bezig met het leren van Godot's GDScript. En Python.
+                    </div>
+                </div>
+
+                <!-- Unity -->
+                <div class="relative group">
+                    <div class="flex justify-between mb-2">
+                        <span class="font-medium text-gray-800">Unity</span>
+                        <span class="text-sm text-gray-600">60%</span>
+                    </div>
+                    <div id="unity-bar" class="w-full bg-gray-200 rounded-full h-4" role="progressbar" aria-describedby="tooltip-unity" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                        <div class="bg-purple-600 h-4 rounded-full transition-all duration-1000 ease-out" style="width:0%" data-percent="60"></div>
+                    </div>
+                    <div id="tooltip-unity" role="tooltip" class="absolute -top-10 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white text-sm px-3 py-1 rounded opacity-0 pointer-events-none transition-opacity duration-150 group-hover:opacity-100 w-64 text-center">
+                        Ervaring met Unity komt vanuit mijn schoolprojecten en opdrachten.
+                        Ik ben hier nu ongeveer een jaar mee bezig en heb al meerdere kleine projecten gemaakt.
+                        Deze projecten variëren van simpele prototypes tot kleine games. Groepsprojecten inbegrepen.
+                        Dit geld voor zowel 3D als 2D projecten.
+                    </div>
+                </div>
+
+                <!-- HTML/CSS -->
+                <div class="relative group">
+                    <div class="flex justify-between mb-2">
+                        <span class="font-medium text-gray-800">HTML / CSS</span>
+                        <span class="text-sm text-gray-600">50%</span>
+                    </div>
+                    <div id="htmlcss-bar" class="w-full bg-gray-200 rounded-full h-4" role="progressbar" aria-describedby="tooltip-htmlcss" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                        <div class="bg-purple-600 h-4 rounded-full transition-all duration-1000 ease-out" style="width:0%" data-percent="50"></div>
+                    </div>
+                    <div id="tooltip-htmlcss" role="tooltip" class="absolute -top-10 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white text-sm px-3 py-1 rounded opacity-0 pointer-events-none transition-opacity duration-150 group-hover:opacity-100 w-64 text-center">
+                        Ervaring met HTML en CSS komt vanuit het maken van onder andere deze portfolio website en andere websites.
+                        Dit ook voor schoolprojecten en opdrachten.
+                        Ik vind dit persoonlijk het minst leuke werkgebied, maar ik kan er wel goed mee overweg.
+                        Wat ik wel interessant en leuk vind aan het maken van websites is het grafische gedeelte ervan en ontwerpen.
+                    </div>
+                </div>
+
+                <!-- Asesprite -->
+                <div class="relative group">
+                    <div class="flex justify-between mb-2">
+                        <span class="font-medium text-gray-800">Aseprite</span>
+                        <span class="text-sm text-gray-600">75%</span>
+                    </div>
+                    <div id="aseprite-bar" class="w-full bg-gray-200 rounded-full h-4" role="progressbar" aria-describedby="tooltip-aseprite" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                        <div class="bg-purple-600 h-4 rounded-full transition-all duration-1000 ease-out" style="width:0%" data-percent="75"></div>
+                    </div>
+                    <div id="tooltip-aseprite" role="tooltip" class="absolute -top-10 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white text-sm px-3 py-1 rounded opacity-0 pointer-events-none transition-opacity duration-150 group-hover:opacity-100 w-64 text-center">
+                        Asesprite, mijn favoriete tool voor het maken van pixel art.
+                        Ik vind het grafische gedeelte van games denk ik wel het meest interessant en leuk.
+                        Ik ben nog geen expert in het gebruik van Asesprite, maar vind wel dat ik er genoeg van weet om mooie art te kunnen maken.
+                        Om mooie art te maken moet je natuurlijk wel wat weten over de kleurentheorie etc., dit heb ik aardig onder de knie.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+        <!-- Project Microgame Section -->
+        <section id="projects" class="py-16 bg-gray-50 dark:bg-gray-900 shadow-2xl relative z-10 border-t border-gray-200">
+            <div class="max-w-4xl mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center text-purple-600 mb-2">Project Microgame</h2>
+                <p class="text-center text-gray-600 dark:text-gray-300 mb-8">
+                    Een groepsproject waarbij we een mobiele idle game ontwikkelden over het groeien en verkopen van "product". Door te verkopen kun je upgrades kopen voor growrooms en de elevator. Dealers automatiseren het proces, en de elevator wordt geautomatiseerd na een bepaald aantal upgrades. Mijn focus lag op UI, art, muziek en SFX.
+                </p>
+                   <div class="flex flex-col md:flex-row gap-8 items-center">
+                    <!-- images grid -->
+                     <div class="flex-1 flex flex-col gap-4">
+                        <div class="flex gap-2 justify-center">
+                               <img src="img/Schema2_version2.png" alt="Logo van de game" class="w-48 h-48 md:w-64 md:h-64 object-contain rounded shadow-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 mb-2" />
+                        </div> 
+                        <div class="flex gap-2 justify-center">
+                               <img src="img/sellpoint.png" alt="Sellpoint pixelart" class="w-40 h-20 md:w-56 md:h-28 object-contain rounded shadow-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800" />
+                               <img src="img/RoomDefault.png" alt="Growroom pixelart" class="w-40 h-20 md:w-56 md:h-28 object-contain rounded shadow-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800" />
+                        </div>
+                        <div class="flex gap-2 justify-center">
+                               <img src="img/Dealers.png" alt="Dealer pixelart" class="w-24 h-24 md:w-32 md:h-32 object-contain rounded shadow-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 mx-auto" />
+                        </div>
+                        <div class="flex justify-center">
+                               <img src="img/Prestige0.png" alt="Screenshot van de game" class="w-full max-w-lg h-auto object-contain rounded shadow-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 mx-auto" />
+                        </div>
+                    </div>
+                    <!-- description -->
+                    <div class="flex-1">
+                        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 border border-gray-200 dark:border-gray-700">
+                            <h3 class="text-xl font-semibold text-purple-600 mb-2">Over het project</h3>
+                            <p class="mb-4 text-gray-700 dark:text-gray-300">
+                                <strong class="text-purple-400">Schema 2</strong> is een idle mobile game waarin spelers hun eigen growrooms beheren, drugs verbouwen en verkopen om zo geld te verdienen voor upgrades. Door het inhuren van dealers wordt het proces geautomatiseerd en door het upgraden van de growrooms kunnen spelers sneller hun "product" groeien. De elevator speelt een centrale rol in het transporteren van producten en wordt na verloop van tijd ook geautomatiseerd.
+                            </p>
+                            <h4 class="font-semibold text-purple-600 mb-1">Mijn bijdrage:</h4>
+                            <ul class="list-disc list-inside text-gray-700 dark:text-gray-300 mb-2">
+                                <li>UI design en implementatie</li>
+                                <li>Settings menu</li>
+                                <li>Pixel art voor game assets (growrooms, dealers, UI-iconen, etc.)</li>
+                                <li>Zoeken en toevoegen van muziek en sfx. (we hebben ook zelf een paar sound effects gemaakt)</li>
+                                <li>Meedenken over gameplay en user experience</li>
+                            </ul>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <span class="inline-block bg-purple-200 text-purple-800 text-xs px-3 py-1 rounded-full">Unity</span>
+                                <span class="inline-block bg-green-200 text-green-800 text-xs px-3 py-1 rounded-full">C#</span>
+                                <span class="inline-block bg-pink-200 text-pink-800 text-xs px-3 py-1 rounded-full">Pixel Art</span>
+                                <span class="inline-block bg-blue-200 text-blue-800 text-xs px-3 py-1 rounded-full">Audio Design</span>
+                            </div>
+                            <div class="mt-6 text-center">
+                                <a href="https://www.mediafire.com/file/p92ked4y66ik1nd/Stamgroep2_Prototype04.apk/file" target="_blank" rel="noopener" class="inline-block bg-purple-600 hover:bg-purple-700 text-white font-semibold px-6 py-3 rounded-lg shadow transition-colors">
+                                    Download APK
+                                </a>
+                            </div>
+                            <div class="mt-6 text-center">
+                                <span class="inline-block bg-red-200 text-red-800 text-xs px-3 py-1 rounded-full">Waarschuwing! Dit is het laatste prototype en bevat een aantal bugs. Ook hebben we niet alle elementen kunnen implementeren vanwege tijdsnood.</span>
+                            </div>    
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 section-dark">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-8 text-center">Contact</h2>
+            <div class="max-w-lg mx-auto">
+                <div class="flex flex-col space-y-4">
+                    <a href="mailto:dylancollet@caiway.net" class="text-purple-400 hover:text-purple-800 text-center">
+                        dylancollet@caiway.net
+                    </a>
+                    <div class="flex justify-center space-x-4">
+                        <a href="https://www.linkedin.com/in/dylan-collet-a9b278382" class="text-gray-600 hover:text-purple-400">LinkedIn</a>
+                        <a href="https://github.com/dlbcol" class="text-gray-600 hover:text-purple-400">GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script>
+        // Animate skill bars when the skills section scrolls into view.
+        // Also: tooltips follow mouse/touch and mobile menu toggle.
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- Skill bar animation (IntersectionObserver) ---
+            const bars = Array.from(document.querySelectorAll('[data-percent]'));
+            const skillsSection = document.getElementById('skills');
+            if (skillsSection && bars.length > 0) {
+                let started = false;
+                function animateBars() {
+                    bars.forEach((bar, i) => {
+                        const percent = bar.getAttribute('data-percent');
+                        setTimeout(() => {
+                            bar.style.width = percent + '%';
+                            const wrapper = bar.closest('[role="progressbar"]');
+                            if (wrapper) wrapper.setAttribute('aria-valuenow', percent);
+                        }, i * 150);
+                    });
+                }
+                if ('IntersectionObserver' in window) {
+                    const io = new IntersectionObserver((entries, observer) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting && !started) {
+                                started = true;
+                                animateBars();
+                                observer.unobserve(entry.target);
+                            }
+                        });
+                    }, { threshold: 0.25 });
+                    io.observe(skillsSection);
+                } else {
+                    animateBars();
+                }
+            }
+
+            // --- Tooltips that follow the cursor / touch ---
+            const wrappers = Array.from(document.querySelectorAll('[role="progressbar"][aria-describedby]'));
+            wrappers.forEach(wrapper => {
+                const tipId = wrapper.getAttribute('aria-describedby');
+                const tooltip = document.getElementById(tipId);
+                if (!tooltip) return;
+
+                // Ensure tooltip has absolute positioning context (wrapper is relative by HTML)
+                tooltip.style.position = 'absolute';
+                tooltip.style.top = '0px';
+                tooltip.style.left = '50%';
+                tooltip.style.transform = 'translateX(-50%) translateY(-120%)';
+                tooltip.style.opacity = tooltip.style.opacity || getComputedStyle(tooltip).opacity || 0;
+                tooltip.style.pointerEvents = 'none';
+
+                let touchTimeout;
+
+                function showAt(clientX, clientY) {
+                    const rect = wrapper.getBoundingClientRect();
+                    // coordinates relative to wrapper
+                    let x = clientX - rect.left;
+                    let y = clientY - rect.top;
+
+                    // place tooltip a bit above the cursor
+                    tooltip.style.left = x + 'px';
+                    tooltip.style.top = (y - 36) + 'px';
+                    // center the tooltip horizontally on the cursor
+                    tooltip.style.transform = 'translateX(-50%) translateY(-120%)';
+                    tooltip.style.opacity = '1';
+                    tooltip.style.pointerEvents = 'auto';
+                    // ensure it doesn't overflow horizontal bounds of wrapper
+                    const tw = tooltip.getBoundingClientRect();
+                    const overflowRight = (tw.right - rect.left) - rect.width;
+                    const overflowLeft = rect.left - tw.left;
+                    if (overflowRight > 0) {
+                        // nudge left
+                        tooltip.style.left = (x - overflowRight - 8) + 'px';
+                    } else if (overflowLeft > 0) {
+                        tooltip.style.left = (x + overflowLeft + 8) + 'px';
+                    }
+                }
+
+                function hide() {
+                    tooltip.style.opacity = '0';
+                    tooltip.style.pointerEvents = 'none';
+                }
+
+                wrapper.addEventListener('mousemove', (e) => {
+                    showAt(e.clientX, e.clientY);
+                });
+                wrapper.addEventListener('mouseenter', (e) => {
+                    showAt(e.clientX, e.clientY);
+                });
+                wrapper.addEventListener('mouseleave', () => {
+                    hide();
+                });
+
+                // Touch support: tap to toggle for a short while
+                wrapper.addEventListener('touchstart', (e) => {
+                    // prevent triggering mouse handlers too
+                    e.preventDefault();
+                    const touch = e.touches[0];
+                    if (!touch) return;
+                    // if already visible, hide; otherwise show and auto-hide after 3s
+                    if (tooltip.style.opacity === '1') {
+                        hide();
+                        return;
+                    }
+                    showAt(touch.clientX, touch.clientY);
+                    clearTimeout(touchTimeout);
+                    touchTimeout = setTimeout(() => hide(), 3000);
+                }, { passive: false });
+            });
+
+            // --- Mobile menu toggle ---
+            const btn = document.getElementById('mobile-menu-button');
+            const menu = document.getElementById('mobile-menu');
+            if (btn && menu) {
+                btn.addEventListener('click', () => {
+                    const expanded = btn.getAttribute('aria-expanded') === 'true';
+                    btn.setAttribute('aria-expanded', (!expanded).toString());
+                    menu.classList.toggle('hidden');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
